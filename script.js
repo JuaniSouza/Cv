@@ -96,8 +96,6 @@ const observer = new IntersectionObserver((entries) => {
   entries.forEach((entry) => {
     if (entry.isIntersecting) {
       entry.target.classList.add("visible");
-
-      // Skills section became visible
     }
   });
 }, observerOptions);
@@ -119,6 +117,14 @@ document.querySelectorAll(".timeline-item").forEach((item, index) => {
 });
 
 // =====================
+// i18n INIT
+// =====================
+// Apply saved language on load
+document.addEventListener("DOMContentLoaded", () => {
+  applyTranslations();
+});
+
+// =====================
 // EMAILJS CONFIG
 // =====================
 const EMAILJS_CONFIG = {
@@ -130,28 +136,28 @@ const EMAILJS_CONFIG = {
 emailjs.init(EMAILJS_CONFIG.publicKey);
 
 const contactForm = document.querySelector(".contact-form");
-const submitBtn = document.querySelector(".submit-btn");
+const submitBtn = document.getElementById("submit-btn");
 
 contactForm.addEventListener("submit", (e) => {
   e.preventDefault();
 
-  const name = document.getElementById("name").value;
-  const email = document.getElementById("email").value;
-  const message = document.getElementById("message").value;
+  const name = document.getElementById("contact-input-name").value;
+  const email = document.getElementById("contact-input-email").value;
+  const message = document.getElementById("contact-input-msg").value;
 
   if (!name || !email || !message) {
-    alert("Por favor completá todos los campos");
+    alert(t("alert_empty"));
     return;
   }
 
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   if (!emailRegex.test(email)) {
-    alert("Por favor ingresá un email válido");
+    alert(t("alert_email"));
     return;
   }
 
   submitBtn.disabled = true;
-  submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> ejecutando...';
+  submitBtn.innerHTML = `<i class="fas fa-spinner fa-spin"></i> ${t("contact_btn_sending")}`;
 
   emailjs
     .send(EMAILJS_CONFIG.serviceID, EMAILJS_CONFIG.templateID, {
@@ -161,18 +167,16 @@ contactForm.addEventListener("submit", (e) => {
     })
     .then(
       () => {
-        alert("¡Mensaje enviado exitosamente! Te contactaré pronto.");
+        alert(t("alert_success"));
         contactForm.reset();
         submitBtn.disabled = false;
-        submitBtn.innerHTML =
-          '<i class="fas fa-terminal"></i> ejecutar enviar_mensaje()';
+        submitBtn.innerHTML = `<i class="fas fa-terminal"></i> ${t("contact_btn")}`;
       },
       (error) => {
         console.error("Error:", error);
-        alert("Error al enviar el mensaje. Intentá nuevamente.");
+        alert(t("alert_error"));
         submitBtn.disabled = false;
-        submitBtn.innerHTML =
-          '<i class="fas fa-terminal"></i> ejecutar enviar_mensaje()';
+        submitBtn.innerHTML = `<i class="fas fa-terminal"></i> ${t("contact_btn")}`;
       },
     );
 });
