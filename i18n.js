@@ -73,6 +73,11 @@ const TRANSLATIONS = {
     p6_desc:
       "Juego mobile de deducción numérica inspirado en Mastermind. Múltiples modos: IA 4/5 dígitos, Desafío diario y Contrarreloj. Rankings globales en tiempo real, autenticación con Google Sign-In nativo y sistema de temas visuales con assets propios.",
 
+    // Project: Gestión de Puntos Geográficos (CRUX MARINE)
+    p7_status: "● ENTREGADO",
+    p7_desc:
+      "Ejercicio técnico Full Stack para CRUX MARINE: app web para crear, editar, filtrar y eliminar puntos geográficos sobre un mapa interactivo. API JSON propia en Django, capa náutica de OpenSeaMap, persistencia con volumen de Docker y 45 tests automatizados.",
+
     // Experience
     section_exp: "Experiencia",
     exp_current_tag: "ACTUAL",
@@ -226,6 +231,11 @@ const TRANSLATIONS = {
     p6_desc:
       "Numeric deduction mobile game inspired by Mastermind. Multiple modes: AI 4/5 digits, Daily Challenge, and Time Attack. Real-time global rankings, native Google Sign-In authentication, and a visual themes system with custom assets.",
 
+    // Project: Gestión de Puntos Geográficos (CRUX MARINE)
+    p7_status: "● DELIVERED",
+    p7_desc:
+      "Full Stack technical exercise for CRUX MARINE: web app to create, edit, filter and delete geographic points on an interactive map. Custom JSON API in Django, OpenSeaMap nautical layer, data persisted in a Docker volume, and 45 automated tests.",
+
     // Experience
     section_exp: "Experience",
     exp_current_tag: "CURRENT",
@@ -369,6 +379,8 @@ function applyTranslations() {
   setTxt("p4-desc", t("p4_desc"));
   setTxt("p5-desc", t("p5_desc"));
   setTxt("p6-desc", t("p6_desc"));
+  setTxt("p7-status", t("p7_status"));
+  setTxt("p7-desc", t("p7_desc"));
 
   // --- Experience ---
   setTxt("section-exp", t("section_exp"));
