@@ -1,580 +1,304 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Juan Souza | Portfolio</title>
+    <title>Juan Souza | Full Stack Developer</title>
+    <meta name="description" content="Juan Souza, Full Stack Developer en Buenos Aires. Apps y juegos publicados en Play Store y App Store con React Native, TypeScript, Node.js y Firebase.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Fira+Code:wght@300;400;500;600;700&family=Orbitron:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <!-- Matrix Rain Canvas -->
-    <canvas id="matrix-rain"></canvas>
+    <a class="skip-link" href="#proyectos" data-i18n="skip">Ir a los proyectos</a>
 
-    <!-- CRT Overlay -->
-    <div class="crt-overlay"></div>
-
-    <!-- Navbar -->
-    <nav class="navbar">
-        <div class="nav-container">
-            <div class="logo">
-                <span class="logo-bracket">[</span>
-                <span class="logo-text">JS</span>
-                <span class="logo-bracket">]</span>
-                <span class="logo-cursor">_</span>
-            </div>
-            <ul class="nav-links">
-                <li><a href="#inicio"><span class="nav-prefix">01.</span><span class="nav-label">home</span></a></li>
-                <li><a href="#sobre-mi"><span class="nav-prefix">02.</span><span class="nav-label">about_me</span></a></li>
-                <li><a href="#proyectos"><span class="nav-prefix">03.</span><span class="nav-label">projects</span></a></li>
-                <li><a href="#experiencias"><span class="nav-prefix">04.</span><span class="nav-label">experience</span></a></li>
-                <li><a href="#educacion"><span class="nav-prefix">05.</span><span class="nav-label">education</span></a></li>
-                <li><a href="#habilidades"><span class="nav-prefix">06.</span><span class="nav-label">skills</span></a></li>
-                <li><a href="#contacto"><span class="nav-prefix">07.</span><span class="nav-label">contact</span></a></li>
+    <header class="navbar">
+        <nav class="nav-container" aria-label="Principal">
+            <a href="#inicio" class="logo">Juan Souza</a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#proyectos" data-i18n="nav_projects">Proyectos</a></li>
+                <li><a href="#sobre-mi" data-i18n="nav_about">Sobre mí</a></li>
+                <li><a href="#experiencia" data-i18n="nav_exp">Experiencia</a></li>
+                <li><a href="#formacion" data-i18n="nav_edu">Formación</a></li>
+                <li><a href="#contacto" data-i18n="nav_contact">Contacto</a></li>
             </ul>
             <div class="nav-right">
-                <button id="lang-toggle" class="lang-toggle" onclick="toggleLang()" title="Cambiar a Español">
-                    <span class="lang-flag">🇦🇷</span><span class="lang-label">ES</span>
+                <button id="lang-toggle" class="lang-toggle" type="button">EN</button>
+                <a href="cvjuansouza.pdf" class="btn btn-light nav-cv" download data-i18n="cv">Descargar CV</a>
+                <button class="menu-toggle" type="button" aria-controls="nav-links" aria-expanded="false" data-i18n-aria="menu">
+                    <span></span><span></span><span></span>
                 </button>
-                <div class="menu-toggle">
-                    <span></span>
-                    <span></span>
-                    <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Inicio -->
+        <section id="inicio" class="hero">
+            <div class="hero-text">
+                <span class="badge-available"><span class="dot-live" aria-hidden="true"></span><span data-i18n="available">Disponible para trabajar</span></span>
+                <h1 data-i18n="hero_title">Hola, soy Juan. Programo apps y juegos que llegan a las tiendas.</h1>
+                <p class="hero-sub" data-i18n="hero_sub">Full Stack Developer en Buenos Aires. Con Jings Studio diseño, programo y publico mis propias apps con React Native, TypeScript, Node.js y Firebase.</p>
+                <div class="hero-actions">
+                    <a href="#proyectos" class="btn btn-primary" data-i18n="see_projects">Ver proyectos</a>
+                    <a href="cvjuansouza.pdf" class="btn btn-outline" download><i class="fas fa-download" aria-hidden="true"></i> <span data-i18n="cv">Descargar CV</span></a>
+                    <a href="https://github.com/juanisouza" target="_blank" rel="noopener" class="btn btn-outline"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a>
+                    <a href="https://www.linkedin.com/in/juanignaciosouza" target="_blank" rel="noopener" class="btn btn-outline"><i class="fab fa-linkedin" aria-hidden="true"></i> LinkedIn</a>
                 </div>
             </div>
-        </div>
-    </nav>
+            <img class="hero-photo" src="images/foto-perfil.jpeg" alt="Foto de Juan Souza" width="320" height="332">
+        </section>
 
-    <!-- Hero Section -->
-    <section id="inicio" class="hero">
-        <div class="hero-content">
-            <div class="terminal-window">
-                <div class="terminal-header">
-                    <div class="terminal-dots">
-                        <span class="dot dot-red"></span>
-                        <span class="dot dot-yellow"></span>
-                        <span class="dot dot-green"></span>
-                    </div>
-                    <span class="terminal-title">juan@portfolio:~</span>
-                </div>
-                <div class="terminal-body">
-                    <div class="hero-profile-image">
-                        <div class="profile-photo">
-                            <img src="images/foto-perfil.jpeg" alt="Foto de Juan Souza">
-                            <div class="profile-scanline"></div>
-                        </div>
-                    </div>
-                    <p class="terminal-line"><span class="prompt">$</span> <span class="cmd">whoami</span></p>
-                    <h1 class="glitch" data-text="Juan Souza">Juan Souza</h1>
-                    <p class="terminal-line"><span class="prompt">$</span> <span class="cmd">cat role.txt</span></p>
-                    <p class="hero-role"><span id="hero-role-text" class="typing-text">Full Stack Developer | Web & Mobile</span><span class="cursor-blink">▊</span></p>
-                    <p class="terminal-line"><span class="prompt">$</span> <span class="cmd">cat about.txt</span></p>
-                    <p id="hero-subtitle" class="hero-subtitle">> Detail-oriented web and mobile developer passionate about crafting exceptional digital experiences</p>
-                    <div class="hero-buttons">
+        <!-- Proyectos -->
+        <section id="proyectos" class="section">
+            <h2 data-i18n="featured_title">Proyecto destacado</h2>
+            <button type="button" class="featured-card" data-project="puntos">
+                <span class="featured-media"><img src="images/puntos-mapa.svg" alt="" loading="lazy"></span>
+                <span class="featured-body">
+                    <span class="eyebrow" data-i18n="featured_eyebrow">App web full stack</span>
+                    <span class="featured-title">Gestión de Puntos Geográficos</span>
+                    <span class="featured-desc" data-i18n="puntos_short">Crear, editar, filtrar y borrar puntos sobre un mapa interactivo. API JSON propia en Django, capa náutica de OpenSeaMap, datos en un volumen de Docker y 45 tests automáticos.</span>
+                    <span class="pills"><span class="pill">Python</span><span class="pill">Django</span><span class="pill">Leaflet</span><span class="pill">Docker</span><span class="pill">SQLite</span></span>
+                    <span class="card-more" data-i18n="more">Ver detalle →</span>
+                </span>
+            </button>
 
-                        <a href="cvjuansouza.pdf" download class="hero-btn">
-                            <i class="fas fa-download"></i> <span id="hero-btn-cv">download_cv.pdf</span>
-                        </a>
-
-                        <a href="https://github.com/juanisouza" target="_blank" class="hero-btn hero-btn-secondary">
-                            <i class="fab fa-github"></i> github
-                        </a>
-                        <a href="https://linkedin.com/in/juan-ignacio-souza-4736a51b0" target="_blank" class="hero-btn hero-btn-secondary">
-                            <i class="fab fa-linkedin"></i> linkedin
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="scroll-indicator">
-            <span class="scroll-text">scroll_down</span>
-            <div class="scroll-arrow"></div>
-        </div>
-    </section>
-
-    <!-- Sobre Mí -->
-    <section id="sobre-mi">
-        <h2 class="section-title"><span class="section-num">02 //</span> <span id="section-about">About Me</span></h2>
-        <div class="about-content">
-            <div class="terminal-window about-terminal">
-                <div class="terminal-header">
-                    <div class="terminal-dots">
-                        <span class="dot dot-red"></span>
-                        <span class="dot dot-yellow"></span>
-                        <span class="dot dot-green"></span>
-                    </div>
-                    <span class="terminal-title">about.md</span>
-                </div>
-                <div class="terminal-body">
-                    <p class="about-line"><span id="about-comment1" class="comment">// Personal data</span></p>
-                    <p class="about-line"><span class="keyword">const</span> <span id="about-age-key" class="variable">age</span> = <span class="number">23</span>;</p>
-                    <p class="about-line"><span class="keyword">const</span> <span id="about-loc-key" class="variable">location</span> = <span class="string">"Buenos Aires, Argentina"</span>;</p>
-                    <p class="about-line"><span class="keyword">const</span> <span id="about-studio-key" class="variable">studio</span> = <span class="string">"Jings Studio"</span>;</p>
-                    <p class="about-line"><span class="keyword">const</span> <span id="about-role-key" class="variable">role</span> = <span class="string">"<span id="about-role-val">Founder & Full Stack Developer</span>"</span>;</p>
-                    <br>
-                    <p class="about-line"><span id="about-comment2" class="comment">// Summary</span></p>
-                    <p id="about-p1" class="about-text">I'm the founder of Jings Studio, where I independently design, develop, and publish all my mobile and web games end to end. I'm detail-oriented, highly adaptable, and have a strong passion for continuous learning, with a deep interest in artificial intelligence, emerging technologies, and the ability to quickly pick up new tools.</p>
-                    <br>
-                    <p id="about-p2" class="about-text">Throughout my career, I've gained expertise in HTML, CSS, JavaScript, Tailwind, and frameworks such as React and React Native with Expo. For server and backend work I use Node.js, and I have experience with relational database management (MySQL) and data architecture design, as well as testing and QA (test case design, unit and integration testing). Using these technologies I've delivered complete projects from design to deployment: web mini-game platforms, mobile games published on Play Store and App Store, and cross-platform applications.</p>
-                    <br>
-                    <p id="about-p3" class="about-text">I consider myself an organized, proactive, and responsible person with strong interpersonal skills. I'm looking to join a team in the technology sector where I can apply my full-stack development knowledge and keep growing both professionally and personally. I love learning, sharing knowledge, and taking on challenges that let me keep evolving as a technology professional.</p>
-                    <br>
-                    <p class="about-line"><span class="keyword">const</span> <span id="about-passion-key" class="variable">passion</span> = <span class="string">"<span id="about-passion-val">Learning, sharing knowledge, and taking on new challenges</span>"</span>;</p>
-                    <p class="about-line"><span class="keyword">const</span> <span id="about-langs-key" class="variable">languages</span> = <span class="string"><span id="about-langs-val">["Spanish (native)", "English (intermediate)"]</span></span>;</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Proyectos -->
-    <section id="proyectos">
-        <h2 class="section-title"><span class="section-num">03 //</span> <span id="section-projects">Projects</span></h2>
-        <div class="projects-grid">
-
-            <!-- Impostor! -->
-            <div class="project-card">
-                <div class="project-image">
-                    <img src="images/imposter-icon.png" alt="Impostor!">
-                </div>
-                <div class="project-content">
-                    <div class="project-header">
-                        <h3>Impostor!</h3>
-                        <span class="project-status live">● LIVE</span>
-                    </div>
-                    <p id="p1-desc">Multiplayer social deduction game for 3–10 players. 3-layer privacy system, 15+ word categories, advanced settings (number of impostors, chaos mode), and support for 6 languages. Available on Play Store and App Store.</p>
-                    <div class="project-tags">
-                        <span class="tag">React Native</span>
-                        <span class="tag">TypeScript</span>
-                        <span class="tag">Expo</span>
-                        <span class="tag">i18n</span>
-                        <span class="tag">EAS Build</span>
-                    </div>
-                    <div class="project-buttons">
-                        <a href="https://play.google.com/store/apps/details?id=com.jingsstudios.impostorgame&hl=es_AR" target="_blank" class="project-btn">
-                            <i class="fab fa-google-play"></i> Play Store
-                        </a>
-                        <a href="https://apps.apple.com/ar/app/imposter-juego-de-palabras/id6758682609" target="_blank" class="project-btn">
-                            <i class="fab fa-apple"></i> App Store
-                        </a>
-                    </div>
-                </div>
+            <h2 class="sub-title" data-i18n="apps_title">Apps en Play Store y App Store</h2>
+            <div class="apps-grid">
+                <button type="button" class="app-card" data-project="impostor">
+                    <img src="images/imposter-icon.png" alt="" loading="lazy">
+                    <span class="app-name">Impostor!</span>
+                    <span class="app-line" data-i18n="impostor_short">Juego social en 6 idiomas</span>
+                    <span class="card-more" data-i18n="more">Ver detalle →</span>
+                </button>
+                <button type="button" class="app-card" data-project="argento">
+                    <img src="images/argento-icon.png" alt="" loading="lazy">
+                    <span class="app-name">Impostor Argento</span>
+                    <span class="app-line" data-i18n="argento_short">600+ palabras bien argentas</span>
+                    <span class="card-more" data-i18n="more">Ver detalle →</span>
+                </button>
+                <button type="button" class="app-card" data-project="typerush">
+                    <img src="images/typerush-teclas.png" alt="" loading="lazy">
+                    <span class="app-name">TypeRush</span>
+                    <span class="app-line" data-i18n="typerush_short">Tipeo rápido con modo cuentos</span>
+                    <span class="card-more" data-i18n="more">Ver detalle →</span>
+                </button>
+                <button type="button" class="app-card" data-project="colorfusion">
+                    <img src="images/colorfusion-icon.png" alt="" loading="lazy">
+                    <span class="app-name">Color Fusion</span>
+                    <span class="app-line" data-i18n="colorfusion_short">Puzzle de colores en 4x4</span>
+                    <span class="card-more" data-i18n="more">Ver detalle →</span>
+                </button>
+                <button type="button" class="app-card" data-project="findme">
+                    <img src="images/findme-detective.png" alt="" loading="lazy">
+                    <span class="app-name">Find Me!</span>
+                    <span class="app-line" data-i18n="findme_short">Deducción con rankings</span>
+                    <span class="card-more" data-i18n="more">Ver detalle →</span>
+                </button>
             </div>
 
-            <!-- Impostor Argento -->
-            <div class="project-card">
-                <div class="project-image">
-                    <img src="images/argento-icon.png" alt="Impostor Argento">
+            <h2 class="sub-title" data-i18n="web_title">En la web</h2>
+            <div class="web-grid">
+                <button type="button" class="web-card" data-project="lol">
+                    <img src="images/lolchallenge-juegos.jpg" alt="" loading="lazy">
+                    <span class="web-body">
+                        <span class="app-name">LoL Challenge</span>
+                        <span class="app-line" data-i18n="lol_short">9 minijuegos web con login y rankings globales</span>
+                        <span class="card-more" data-i18n="more">Ver detalle →</span>
+                    </span>
+                </button>
+                <button type="button" class="web-card" data-project="pokeslot">
+                    <img src="images/pokeslot.png" alt="" loading="lazy">
+                    <span class="web-body">
+                        <span class="app-name">PokeSlot</span>
+                        <span class="app-line" data-i18n="pokeslot_short">Fan game roguelike con la lógica testeada</span>
+                        <span class="card-more" data-i18n="more">Ver detalle →</span>
+                    </span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Sobre mí -->
+        <section id="sobre-mi" class="section">
+            <h2 data-i18n="about_title">Sobre mí</h2>
+            <div class="bento">
+                <div class="tile tile-globe">
+                    <span class="tile-label"><i class="fas fa-location-dot" aria-hidden="true"></i> Buenos Aires, Argentina</span>
+                    <svg class="globe" viewBox="0 0 260 260" aria-hidden="true">
+                        <defs>
+                            <pattern id="globe-dots" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.4" fill="#d4d4d8"></circle></pattern>
+                            <clipPath id="globe-clip"><circle cx="130" cy="130" r="118"></circle></clipPath>
+                        </defs>
+                        <circle cx="130" cy="130" r="118" fill="#141418" stroke="#52525b" stroke-width="1.5"></circle>
+                        <path clip-path="url(#globe-clip)" d="M100 40 C140 30 175 55 185 90 C195 120 170 140 160 170 C150 200 140 230 120 250 C110 220 112 190 98 165 C85 140 70 120 75 90 C78 65 85 48 100 40 Z" fill="url(#globe-dots)"></path>
+                        <circle class="globe-ring" cx="152" cy="178" r="16" fill="none" stroke="#ef4444" stroke-width="2"></circle>
+                        <circle cx="152" cy="178" r="8" fill="#ef4444"></circle>
+                    </svg>
                 </div>
-                <div class="project-content">
-                    <div class="project-header">
-                        <h3>Impostor Argento</h3>
-                        <span class="project-status live">● LIVE</span>
-                    </div>
-                    <p id="p2-desc">Localized variant for the Argentine market with 600+ words across 12 cultural categories (Lunfardo slang, Food, Soccer, Places, Musicians, etc.). 3-layer privacy system and its own “Figurita” visual style, inspired by sticker albums. Available on Play Store and App Store.</p>
-                    <div class="project-tags">
-                        <span class="tag">React Native</span>
-                        <span class="tag">TypeScript</span>
-                        <span class="tag">Expo</span>
-                        <span class="tag">AsyncStorage</span>
-                    </div>
-                    <div class="project-buttons">
-                        <a href="https://play.google.com/store/apps/details?id=com.jingsstudios.impostorargento&pcampaignid=web_share" target="_blank" class="project-btn">
-                            <i class="fab fa-google-play"></i> Play Store
-                        </a>
-                        <a href="https://apps.apple.com/ar/app/impostor-argento/id6758686011" target="_blank" class="project-btn">
-                            <i class="fab fa-apple"></i> App Store
-                        </a>
-                    </div>
+                <div class="tile tile-bio">
+                    <span class="tile-label"><i class="fas fa-user" aria-hidden="true"></i> <span data-i18n="bio_label">Quién soy</span></span>
+                    <p data-i18n="bio">Fundé Jings Studio, donde hago apps y juegos de punta a punta: diseño, código, publicación y monetización. Me gusta aprender rápido herramientas nuevas, incluida la IA, y busco sumarme a un equipo de producto para seguir creciendo.</p>
+                </div>
+                <div class="tile tile-contact">
+                    <span class="tile-label"><i class="fas fa-link" aria-hidden="true"></i> <span data-i18n="connect">Contacto</span></span>
+                    <a href="https://github.com/juanisouza" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a>
+                    <a href="https://www.linkedin.com/in/juanignaciosouza" target="_blank" rel="noopener"><i class="fab fa-linkedin" aria-hidden="true"></i> LinkedIn</a>
+                    <a href="mailto:juansouzacomercial@gmail.com"><i class="far fa-envelope" aria-hidden="true"></i> juansouzacomercial@gmail.com</a>
+                </div>
+                <div class="tile tile-study">
+                    <span class="tile-label"><i class="fas fa-graduation-cap" aria-hidden="true"></i> <span data-i18n="studying">Estudiando</span></span>
+                    <span class="tile-big" data-i18n="study_title">Tecnicatura en Programación</span>
+                    <span class="tile-muted" data-i18n="study_inst">UTN · en curso</span>
+                </div>
+                <div class="tile tile-stack">
+                    <span class="tile-label"><i class="fas fa-bolt" aria-hidden="true"></i> Stack</span>
+                    <ul class="stack-grid">
+                        <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/react/react-original.svg" alt="" width="36" height="36">React Native</li>
+                        <li><img class="invert" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/expo/expo-original.svg" alt="" width="36" height="36">Expo</li>
+                        <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/typescript/typescript-original.svg" alt="" width="36" height="36">TypeScript</li>
+                        <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/javascript/javascript-original.svg" alt="" width="36" height="36">JavaScript</li>
+                        <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/nodejs/nodejs-original.svg" alt="" width="36" height="36">Node.js</li>
+                        <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/firebase/firebase-original.svg" alt="" width="36" height="36">Firebase</li>
+                        <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/react/react-original.svg" alt="" width="36" height="36">React</li>
+                        <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/vitejs/vitejs-original.svg" alt="" width="36" height="36">Vite</li>
+                        <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/tailwindcss/tailwindcss-original.svg" alt="" width="36" height="36">Tailwind</li>
+                        <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/java/java-original.svg" alt="" width="36" height="36">Java</li>
+                        <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/spring/spring-original.svg" alt="" width="36" height="36">Spring Boot</li>
+                        <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/python/python-original.svg" alt="" width="36" height="36">Python</li>
+                        <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/mysql/mysql-original.svg" alt="" width="36" height="36">MySQL</li>
+                        <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/docker/docker-original.svg" alt="" width="36" height="36">Docker</li>
+                        <li><img class="invert" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/amazonwebservices/amazonwebservices-plain-wordmark.svg" alt="" width="36" height="36">AWS</li>
+                        <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/git/git-original.svg" alt="" width="36" height="36">Git</li>
+                    </ul>
+                    <p class="tile-muted stack-more"><span data-i18n="also">También:</span> AdMob, RevenueCat, EAS Build, i18n, Postman, HTML/CSS, SQL</p>
+                </div>
+                <div class="tile tile-shipped">
+                    <span class="tile-label"><i class="fas fa-rocket" aria-hidden="true"></i> <span data-i18n="shipped">Publicado</span></span>
+                    <span class="tile-number" data-i18n="shipped_num">5 apps</span>
+                    <span class="tile-muted" data-i18n="shipped_sub">en las tiendas y 2 plataformas web</span>
+                </div>
+                <div class="tile tile-soft">
+                    <span class="tile-label"><i class="fas fa-comments" aria-hidden="true"></i> <span data-i18n="how_label">Idiomas y forma de trabajo</span></span>
+                    <span class="tile-muted" data-i18n="langs">Español nativo · Inglés intermedio</span>
+                    <span class="soft-pills">
+                        <span class="pill-soft" data-i18n="soft1">Trabajo en equipo</span>
+                        <span class="pill-soft" data-i18n="soft2">Proactividad</span>
+                        <span class="pill-soft" data-i18n="soft3">Adaptabilidad</span>
+                        <span class="pill-soft">Scrum</span>
+                        <span class="pill-soft" data-i18n="soft4">Comunicación</span>
+                    </span>
                 </div>
             </div>
+        </section>
 
-            <!-- TypeRush -->
-            <div class="project-card">
-                <div class="project-image">
-                    <img src="images/typerush-teclas.png" alt="TypeRush">
+        <!-- Experiencia -->
+        <section id="experiencia" class="section">
+            <h2 data-i18n="exp_title">Experiencia</h2>
+            <ol class="timeline">
+                <li class="tl-item current">
+                    <div class="tl-card">
+                        <h3><span data-i18n="exp1_title">Fundador y Full Stack Developer</span> · Jings Studio</h3>
+                        <span class="tl-date" data-i18n="exp1_date">Enero 2025 – Actualidad</span>
+                        <p data-i18n="exp1_desc">Diseño, programo y publico apps y juegos propios para iOS, Android y web, desde la idea hasta las tiendas. Integro monetización con AdMob y RevenueCat, rankings en tiempo real con Firebase, login con Google y soporte para varios idiomas. Builds y distribución con EAS.</p>
+                        <span class="pills"><span class="pill">React Native</span><span class="pill">TypeScript</span><span class="pill">Expo</span><span class="pill">Firebase</span><span class="pill">AdMob</span><span class="pill">RevenueCat</span><span class="pill">EAS Build</span><span class="pill">React</span></span>
+                    </div>
+                </li>
+                <li class="tl-item">
+                    <div class="tl-card">
+                        <h3><span data-i18n="exp3_title">Especialista en servicios de soporte</span> · <span data-i18n="exp3_company">Tiendanuovo y MatikStore</span></h3>
+                        <span class="tl-date" data-i18n="exp3_date">Enero 2025 – Marzo 2025</span>
+                        <p data-i18n="exp3_desc">Atención al cliente, gestión de pedidos y seguimiento de envíos. Rótulos, control de stock e inspección de calidad, coordinando con el equipo.</p>
+                    </div>
+                </li>
+                <li class="tl-item">
+                    <div class="tl-card">
+                        <h3><span data-i18n="exp4_title">Operario de depósito</span> · Fast Pack</h3>
+                        <span class="tl-date" data-i18n="exp4_date">Noviembre 2024 – Enero 2025</span>
+                        <p data-i18n="exp4_desc">Preparación y empaquetado para despacho, control de inventario y verificación de calidad en un entorno de alto volumen.</p>
+                    </div>
+                </li>
+            </ol>
+        </section>
+
+        <!-- Formación -->
+        <section id="formacion" class="section">
+            <h2 data-i18n="edu_title">Formación</h2>
+            <div class="edu-grid">
+                <div class="edu-card">
+                    <h3 data-i18n="edu1_title">Tecnicatura Superior en Programación</h3>
+                    <span class="edu-inst" data-i18n="edu1_inst">Universidad Tecnológica Nacional (UTN)</span>
+                    <span class="tl-date" data-i18n="edu1_date">2026 – En curso</span>
                 </div>
-                <div class="project-content">
-                    <div class="project-header">
-                        <h3>TypeRush</h3>
-                        <span class="project-status live">● LIVE</span>
-                    </div>
-                    <p id="p3-desc">Cross-platform mobile game to improve typing speed and accuracy. Story mode with 9 classic tales played page by page, 10-level combo system, adaptive difficulty, 100+ categorized phrases, multilingual (ES/EN/PT), dynamic audio, and AdMob monetization.</p>
-                    <div class="project-tags">
-                        <span class="tag">React Native</span>
-                        <span class="tag">TypeScript</span>
-                        <span class="tag">Expo</span>
-                        <span class="tag">AdMob</span>
-                        <span class="tag">i18n</span>
-                    </div>
-                    <div class="project-buttons">
-                        <a href="https://play.google.com/store/apps/details?id=com.jingsstudio.typerush&hl=es_AR" target="_blank" class="project-btn">
-                            <i class="fab fa-google-play"></i> Play Store
-                        </a>
-                        <a href="https://apps.apple.com/ar/app/typerush-speed-typing-game/id6758802093" target="_blank" class="project-btn">
-                            <i class="fab fa-apple"></i> App Store
-                        </a>
-                    </div>
+                <div class="edu-card">
+                    <h3>Certified Tech Developer</h3>
+                    <span class="edu-inst">Digital House</span>
+                    <span class="tl-date" data-i18n="edu2_date">Oct 2022 – Jun 2024</span>
+                    <p data-i18n="edu2_desc">Trabajo final: "Dilo con disfraces", sitio de alquiler de disfraces con Java Spring Boot, Spring Security, React y MySQL en AWS EC2. Certificación con respaldo de Mercado Libre y Globant.</p>
+                </div>
+                <div class="edu-card">
+                    <h3 data-i18n="edu3_title">Bachillerato en Economía y Administración</h3>
+                    <span class="edu-inst">Instituto Cardoso</span>
+                    <span class="tl-date">2015 – 2020</span>
+                </div>
+                <div class="edu-card">
+                    <h3 data-i18n="cert1_title">Introducción a Redes</h3>
+                    <span class="edu-inst">EducacionIT</span>
+                    <span class="tl-date"><span data-i18n="cert1_date">Dic 2025</span> · ID 109946482152</span>
+                </div>
+                <div class="edu-card">
+                    <h3 data-i18n="cert2_title">Reparador de PC</h3>
+                    <span class="edu-inst">EducacionIT</span>
+                    <span class="tl-date"><span data-i18n="cert2_date">Dic 2025</span> · ID 109946482144</span>
                 </div>
             </div>
+        </section>
 
-            <!-- LoL Challenge -->
-            <div class="project-card">
-                <div class="project-image">
-                    <img src="images/lolchallenge-juegos.jpg" alt="LoL Challenge">
+        <!-- Contacto -->
+        <section id="contacto" class="section">
+            <h2 data-i18n="contact_title">Contacto</h2>
+            <div class="contact-wrap">
+                <div class="contact-intro">
+                    <p class="contact-lead" data-i18n="contact_lead">¿Tenés una propuesta o un proyecto? Escribime.</p>
+                    <a href="mailto:juansouzacomercial@gmail.com" class="contact-link"><i class="far fa-envelope" aria-hidden="true"></i> juansouzacomercial@gmail.com</a>
+                    <a href="https://www.linkedin.com/in/juanignaciosouza" target="_blank" rel="noopener" class="contact-link"><i class="fab fa-linkedin" aria-hidden="true"></i> LinkedIn</a>
+                    <a href="https://github.com/juanisouza" target="_blank" rel="noopener" class="contact-link"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a>
                 </div>
-                <div class="project-content">
-                    <div class="project-header">
-                        <h3>LoL Challenge</h3>
-                        <span class="project-status live">● LIVE</span>
-                    </div>
-                    <p id="p4-desc">Web platform with 9 League of Legends mini-games with a global audience. Firebase auth, global leaderboards, division-based progression system, multilingual (ES/EN), analytics, and SEO optimization.</p>
-                    <div class="project-tags">
-                        <span class="tag">React</span>
-                        <span class="tag">Firebase</span>
-                        <span class="tag">JavaScript</span>
-                        <span class="tag">Redux</span>
-                        <span class="tag">i18next</span>
-                    </div>
-                    <div class="project-buttons">
-                        <a href="https://lolchallenge.net" target="_blank" class="project-btn">
-                            <i class="fas fa-external-link-alt"></i> Ver Sitio
-                        </a>
-                    </div>
-                </div>
+                <form class="contact-form" novalidate>
+                    <label for="contact-input-name" data-i18n="f_name">Nombre</label>
+                    <input id="contact-input-name" type="text" name="name" autocomplete="name" required>
+                    <label for="contact-input-email" data-i18n="f_email">Email</label>
+                    <input id="contact-input-email" type="email" name="email" autocomplete="email" required>
+                    <label for="contact-input-msg" data-i18n="f_msg">Mensaje</label>
+                    <textarea id="contact-input-msg" name="message" rows="5" required></textarea>
+                    <button id="submit-btn" type="submit" class="btn btn-primary" data-i18n="f_send">Enviar mensaje</button>
+                    <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+                </form>
             </div>
+        </section>
+    </main>
 
-            <!-- Color Fusion -->
-            <div class="project-card">
-                <div class="project-image">
-                    <img src="images/colorfusion-icon.png" alt="Color Fusion">
-                </div>
-                <div class="project-content">
-                    <div class="project-header">
-                        <h3>Color Fusion</h3>
-                        <span class="project-status live">● LIVE</span>
-                    </div>
-                    <p id="p5-desc">Mobile puzzle with Tetris-style color fusion mechanics on a 4x4 grid. Version 1.1 brings a full candy-style redesign, a weekly league, and a lucky wheel. Freemium monetization with RevenueCat, daily missions, strategic power-ups, and multilingual support (ES/EN/PT).</p>
-                    <div class="project-tags">
-                        <span class="tag">React Native</span>
-                        <span class="tag">TypeScript</span>
-                        <span class="tag">Expo</span>
-                        <span class="tag">RevenueCat</span>
-                        <span class="tag">Reanimated</span>
-                    </div>
-                    <div class="project-buttons">
-                        <a href="https://play.google.com/store/apps/details?id=com.jingsstudio.colorfusion&hl=es_AR" target="_blank" class="project-btn">
-                            <i class="fab fa-google-play"></i> Play Store
-                        </a>
-                        <a href="https://apps.apple.com/ar/app/color-fusion-puzzle-game/id6758984523" target="_blank" class="project-btn">
-                            <i class="fab fa-apple"></i> App Store
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Find Me! -->
-            <div class="project-card">
-                <div class="project-image">
-                    <img src="images/findme-detective.png" alt="Find Me!">
-                </div>
-                <div class="project-content">
-                    <div class="project-header">
-                        <h3>Find Me! (F1ND M3!)</h3>
-                        <span class="project-status live" id="p6-status">● LIVE</span>
-                    </div>
-                    <p id="p6-desc">Numeric deduction mobile game inspired by Mastermind. Multiple modes: AI 4/5 digits, Daily Challenge, and Time Attack. Real-time global rankings, native Google Sign-In authentication, and a visual themes system with custom assets.</p>
-                    <div class="project-tags">
-                        <span class="tag">React Native</span>
-                        <span class="tag">TypeScript</span>
-                        <span class="tag">Expo</span>
-                        <span class="tag">Firebase</span>
-                        <span class="tag">EAS Build</span>
-                    </div>
-                    <div class="project-buttons">
-                        <a href="https://play.google.com/store/apps/details?id=com.jingsstudio.findme&pcampaignid=web_share" target="_blank" class="project-btn">
-                            <i class="fab fa-google-play"></i> Play Store
-                        </a>
-                        <a href="https://apps.apple.com/ar/app/find-me/id6764466658" target="_blank" class="project-btn">
-                            <i class="fab fa-apple"></i> App Store
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- PokeSlot -->
-            <div class="project-card">
-                <div class="project-image">
-                    <img src="images/pokeslot.png" alt="PokeSlot">
-                </div>
-                <div class="project-content">
-                    <div class="project-header">
-                        <h3>PokeSlot</h3>
-                        <span class="project-status live">● LIVE</span>
-                    </div>
-                    <p id="p8-desc">Non-commercial web fan game: a roguelike where a 3x3 slot machine summons Pokémon that auto-battle against waves. Game logic in pure TypeScript separated from the engine and covered by tests, seeded randomness to replay runs, Google sign-in with cloud saves, and global leaderboards.</p>
-                    <div class="project-tags">
-                        <span class="tag">TypeScript</span>
-                        <span class="tag">Phaser 3</span>
-                        <span class="tag">Vite</span>
-                        <span class="tag">Firebase</span>
-                        <span class="tag">Vitest</span>
-                    </div>
-                    <div class="project-buttons">
-                        <a href="https://playpokeslot.com" target="_blank" class="project-btn">
-                            <i class="fas fa-external-link-alt"></i> Ver Sitio
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Gestión de Puntos Geográficos -->
-            <div class="project-card">
-                <div class="project-image">
-                    <img src="images/puntos-geograficos.svg" alt="Gestión de Puntos Geográficos">
-                </div>
-                <div class="project-content">
-                    <div class="project-header">
-                        <h3>Gestión de Puntos Geográficos</h3>
-                        <span class="project-status completed" id="p7-status">● COMPLETED</span>
-                    </div>
-                    <p id="p7-desc">Full stack web app to create, edit, filter and delete geographic points on an interactive map. Custom JSON API in Django, OpenSeaMap nautical layer, data persisted in a Docker volume, and 45 automated tests.</p>
-                    <div class="project-tags">
-                        <span class="tag">Python</span>
-                        <span class="tag">Django</span>
-                        <span class="tag">SQLite</span>
-                        <span class="tag">Leaflet</span>
-                        <span class="tag">Docker</span>
-                        <span class="tag">JavaScript</span>
-                    </div>
-                    <div class="project-buttons">
-                        <a href="https://github.com/JuaniSouza/GestionPuntosGeograficos" target="_blank" class="project-btn">
-                            <i class="fab fa-github"></i> GitHub
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-        </div>
-    </section>
-
-    <!-- Experiencias -->
-    <section id="experiencias">
-        <h2 class="section-title"><span class="section-num">04 //</span> <span id="section-exp">Experience</span></h2>
-        <div class="timeline">
-
-            <div class="timeline-item">
-                <div class="timeline-dot"></div>
-                <div class="timeline-content">
-                    <div id="exp-current-tag" class="timeline-tag">CURRENT</div>
-                    <h3 id="exp1-title">Full Stack Developer | Creator</h3>
-                    <span class="company"><i class="fas fa-building"></i> Jings Studio</span>
-                    <span id="exp1-date" class="date"><i class="far fa-calendar"></i> January 2025 – Present</span>
-                    <p id="exp1-desc">Founder of Jings Studio — independently designed, developed, and published multiple mobile and web applications from scratch. Projects: Impostor!, Impostor Argento, TypeRush, LoL Challenge, Color Fusion, and Find Me!. Main stack: React Native, TypeScript, Expo, Firebase, AdMob, RevenueCat, EAS Build. Apps published on Google Play Store and Apple App Store.</p>
-                </div>
-            </div>
-
-            <div class="timeline-item">
-                <div class="timeline-dot"></div>
-                <div class="timeline-content">
-                    <h3 id="exp2-title">Mobile Developer — Find Me! (F1ND M3!)</h3>
-                    <span class="company"><i class="fas fa-building"></i> Jings Studio</span>
-                    <span id="exp2-date" class="date"><i class="far fa-calendar"></i> April 2026 – Present</span>
-                    <p id="exp2-desc">Development of a numeric deduction mobile game inspired by Mastermind. Built with React Native and Expo (New Architecture), Firebase authentication with native Google Sign-In for iOS and Android, real-time global leaderboards with Firebase Firestore, and a visual themes system with custom PNG assets. Build and distribution via EAS.</p>
-                </div>
-            </div>
-
-            <div class="timeline-item">
-                <div class="timeline-dot"></div>
-                <div class="timeline-content">
-                    <h3 id="exp3-title">Support Services Specialist</h3>
-                    <span id="exp3-company" class="company"><i class="fas fa-building"></i> Tiendanuovo & MatikStore</span>
-                    <span id="exp3-date" class="date"><i class="far fa-calendar"></i> January 2025 – March 2025</span>
-                    <p id="exp3-desc">Personalized customer service, order management, and shipment tracking. Label creation, inventory control, and quality inspection. Team coordination to ensure accurate deliveries and customer satisfaction.</p>
-                </div>
-            </div>
-
-            <div class="timeline-item">
-                <div class="timeline-dot"></div>
-                <div class="timeline-content">
-                    <h3 id="exp4-title">Warehouse Operator</h3>
-                    <span id="exp4-company" class="company"><i class="fas fa-building"></i> Fast Pack</span>
-                    <span id="exp4-date" class="date"><i class="far fa-calendar"></i> November 2024 – January 2025</span>
-                    <p id="exp4-desc">Product preparation and packaging for dispatch. Inventory control and quality verification. Experience in high-volume environments with a focus on operational efficiency.</p>
-                </div>
-            </div>
-
-        </div>
-    </section>
-
-    <!-- Educación -->
-    <section id="educacion">
-        <h2 class="section-title"><span class="section-num">05 //</span> <span id="section-edu">Education & Certifications</span></h2>
-        <div class="education-grid">
-
-            <div class="edu-card">
-                <div class="edu-icon"><i class="fas fa-graduation-cap"></i></div>
-                <div class="edu-content">
-                    <h3 id="edu1-title">Higher Technical Degree in Programming</h3>
-                    <span id="edu1-inst" class="edu-institution">National Technological University (UTN)</span>
-                    <span id="edu1-date" class="edu-date">2026 – In progress</span>
-                    <p id="edu1-desc">University-level training in programming and software development.</p>
-                </div>
-            </div>
-
-            <div class="edu-card">
-                <div class="edu-icon"><i class="fas fa-graduation-cap"></i></div>
-                <div class="edu-content">
-                    <h3 id="edu2-title">Certified Tech Developer</h3>
-                    <span id="edu2-inst" class="edu-institution">Digital House</span>
-                    <span id="edu2-detail" class="edu-detail">Web Application Development</span>
-                    <span id="edu2-date" class="edu-date">Oct 2022 – Jun 2024</span>
-                    <p id="edu2-desc">Final project: "Dilo con disfraces" – Responsive costume rental website. Stack: Java Springboot, Maven, Spring Security, React.js, MySQL. Infrastructure: EC2 AWS. Certification backed by Mercado Libre and Globant.</p>
-                </div>
-            </div>
-
-            <div class="edu-card">
-                <div class="edu-icon"><i class="fas fa-school"></i></div>
-                <div class="edu-content">
-                    <h3 id="edu3-title">High School Diploma</h3>
-                    <span id="edu3-inst" class="edu-institution">Instituto Cardoso</span>
-                    <span id="edu3-detail" class="edu-detail">Economics & Administration</span>
-                    <span id="edu3-date" class="edu-date">2015 – 2020</span>
-                </div>
-            </div>
-
-            <div class="edu-card cert-card">
-                <div class="edu-icon"><i class="fas fa-certificate"></i></div>
-                <div class="edu-content">
-                    <h3 id="cert1-title">Introduction to Networking</h3>
-                    <span id="cert1-inst" class="edu-institution">EducacionIT</span>
-                    <span id="cert1-date" class="edu-date">Dec 2025</span>
-                    <span class="edu-detail">ID: 109946482152</span>
-                </div>
-            </div>
-
-            <div class="edu-card cert-card">
-                <div class="edu-icon"><i class="fas fa-certificate"></i></div>
-                <div class="edu-content">
-                    <h3 id="cert2-title">PC Repair Technician</h3>
-                    <span id="cert2-inst" class="edu-institution">EducacionIT</span>
-                    <span id="cert2-date" class="edu-date">Dec 2025</span>
-                    <span class="edu-detail">ID: 109946482144</span>
-                </div>
-            </div>
-
-        </div>
-    </section>
-
-    <!-- Habilidades -->
-    <section id="habilidades">
-        <h2 class="section-title"><span class="section-num">06 //</span> <span id="section-skills">Skills</span></h2>
-        <div class="skills-terminal">
-            <div class="terminal-window">
-                <div class="terminal-header">
-                    <div class="terminal-dots">
-                        <span class="dot dot-red"></span>
-                        <span class="dot dot-yellow"></span>
-                        <span class="dot dot-green"></span>
-                    </div>
-                    <span class="terminal-title">skills --list-all</span>
-                </div>
-                <div class="terminal-body">
-                    <p class="skills-category-line"><span class="prompt">$</span> <span id="skills-hard-cmd" class="cmd">ls ./hard_skills</span></p>
-                    <div class="skills-chips">
-                        <div class="skill-chip"><i class="fab fa-react"></i> React</div>
-                        <div class="skill-chip"><i class="fab fa-react"></i> React Native</div>
-                        <div class="skill-chip"><i class="fab fa-html5"></i> HTML / CSS</div>
-                        <div class="skill-chip"><i class="fab fa-js"></i> JavaScript</div>
-                        <div class="skill-chip"><i class="fas fa-database"></i> SQL</div>
-                        <div class="skill-chip"><i class="fas fa-paper-plane"></i> Postman</div>
-                        <div class="skill-chip"><i class="fab fa-git-alt"></i> GIT</div>
-                        <div class="skill-chip"><i class="fab fa-java"></i> Java</div>
-                        <div class="skill-chip"><i class="fas fa-mobile-alt"></i> Expo</div>
-                        <div class="skill-chip"><i class="fab fa-node"></i> Node.js</div>
-                        <div class="skill-chip"><i class="fab fa-aws"></i> AWS Cloud</div>
-                        <div class="skill-chip"><i class="fab fa-docker"></i> Docker</div>
-                        <div class="skill-chip"><i class="fab fa-js"></i> TypeScript</div>
-                        <div class="skill-chip"><i class="fas fa-fire"></i> Firebase</div>
-                        <div class="skill-chip"><i class="fas fa-globe"></i> i18n</div>
-                        <div class="skill-chip"><i class="fas fa-ad"></i> AdMob SDK</div>
-                        <div class="skill-chip"><i class="fas fa-credit-card"></i> RevenueCat</div>
-                        <div class="skill-chip"><i class="fas fa-bolt"></i> Vite</div>
-                        <div class="skill-chip"><i class="fas fa-wind"></i> Tailwind</div>
-                        <div class="skill-chip"><i class="fas fa-leaf"></i> Spring Boot</div>
-                    </div>
-
-                    <p class="skills-category-line"><span class="prompt">$</span> <span id="skills-soft-cmd" class="cmd">ls ./soft_skills</span></p>
-                    <div class="skills-chips">
-                        <div class="skill-chip soft"><i class="fas fa-users"></i> Trabajo en equipo</div>
-                        <div class="skill-chip soft"><i class="fas fa-rocket"></i> Proactividad</div>
-                        <div class="skill-chip soft"><i class="fas fa-sync-alt"></i> Adaptabilidad</div>
-                        <div class="skill-chip soft"><i class="fas fa-tasks"></i> Scrum</div>
-                        <div class="skill-chip soft"><i class="fas fa-car"></i> Licencia de conducir B1</div>
-                        <div class="skill-chip soft"><i class="fas fa-hashtag"></i> Gestión de redes sociales</div>
-                        <div class="skill-chip soft"><i class="fas fa-comments"></i> Comunicación</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Contacto -->
-    <section id="contacto">
-        <h2 class="section-title"><span class="section-num">07 //</span> <span id="section-contact">Contact</span></h2>
-        <div class="contact-container">
-            <div class="terminal-window">
-                <div class="terminal-header">
-                    <div class="terminal-dots">
-                        <span class="dot dot-red"></span>
-                        <span class="dot dot-yellow"></span>
-                        <span class="dot dot-green"></span>
-                    </div>
-                    <span class="terminal-title">send_message.sh</span>
-                </div>
-                <div class="terminal-body">
-                    <p class="terminal-line contact-intro"><span class="prompt">$</span> <span class="cmd">echo "<span id="contact-echo">Got a project in mind? Let&#39;s talk!</span>"</span></p>
-                    <form class="contact-form">
-                        <div class="form-group">
-                            <label for="name"><span class="prompt">></span> <span id="contact-label-name">name:</span></label>
-                            <input id="contact-input-name" type="text" name="name" placeholder="your_name" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="email"><span class="prompt">></span> <span id="contact-label-email">email:</span></label>
-                            <input id="contact-input-email" type="email" name="email" placeholder="you@email.com" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="message"><span class="prompt">></span> <span id="contact-label-msg">message:</span></label>
-                            <textarea id="contact-input-msg" name="message" placeholder="Write your message..." required></textarea>
-                        </div>
-                        <button id="submit-btn" type="submit" class="submit-btn">
-                            <i class="fas fa-terminal"></i> run send_message()
-                        </button>
-                    </form>
-                    <div class="social-links">
-                        <a href="https://github.com/juanisouza" target="_blank" class="social-link" title="GitHub">
-                            <i class="fab fa-github"></i>
-                        </a>
-                        <a href="https://linkedin.com/in/juan-ignacio-souza-4736a51b0" target="_blank" class="social-link" title="LinkedIn">
-                            <i class="fab fa-linkedin"></i>
-                        </a>
-                        <a href="mailto:juansouzacomercial@gmail.com" class="social-link" title="Email">
-                            <i class="far fa-envelope"></i>
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer>
-        <div class="footer-content">
-            <p class="footer-text"><span class="prompt">$</span> echo "<span id="footer-text">© 2025 Juan Souza | All rights reserved</span>"</p>
-        </div>
+    <footer class="footer">
+        <p>© <span id="year">2026</span> Juan Souza</p>
     </footer>
 
-    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <dialog id="project-dialog" class="project-dialog" aria-labelledby="pd-title">
+        <div class="pd-inner">
+            <button type="button" class="pd-close" id="pd-close" data-i18n-aria="close"><i class="fas fa-xmark" aria-hidden="true"></i></button>
+            <div class="pd-media"><img id="pd-img" src="" alt=""></div>
+            <div class="pd-body">
+                <span class="eyebrow" id="pd-kind"></span>
+                <h3 id="pd-title"></h3>
+                <p id="pd-desc"></p>
+                <h4 data-i18n="pd_stack">Tecnologías</h4>
+                <span class="pills" id="pd-stack"></span>
+                <div class="pd-links" id="pd-links"></div>
+            </div>
+        </div>
+    </dialog>
+
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
     <script src="i18n.js"></script>
     <script src="script.js"></script>
 </body>
