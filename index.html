@@ -126,16 +126,9 @@
             <div class="bento">
                 <div class="tile tile-globe">
                     <span class="tile-label"><i class="fas fa-location-dot" aria-hidden="true"></i> Buenos Aires, Argentina</span>
-                    <svg class="globe" viewBox="0 0 260 260" aria-hidden="true">
-                        <defs>
-                            <pattern id="globe-dots" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.4" fill="#d4d4d8"></circle></pattern>
-                            <clipPath id="globe-clip"><circle cx="130" cy="130" r="118"></circle></clipPath>
-                        </defs>
-                        <circle cx="130" cy="130" r="118" fill="#141418" stroke="#52525b" stroke-width="1.5"></circle>
-                        <path clip-path="url(#globe-clip)" d="M105 48 C125 40 150 45 168 55 C185 62 200 78 210 98 C214 108 205 120 192 132 C180 145 172 160 165 175 C158 192 150 210 142 228 C138 238 134 246 130 248 C126 238 124 222 122 205 C119 180 112 160 104 140 C96 120 88 100 88 82 C88 66 94 54 105 48 Z" fill="url(#globe-dots)"></path>
-                        <circle class="globe-ring" cx="153" cy="186" r="16" fill="none" stroke="#ef4444" stroke-width="2"></circle>
-                        <circle cx="153" cy="186" r="8" fill="#ef4444"></circle>
-                    </svg>
+                    <div class="globe-wrap" aria-hidden="true">
+                        <canvas id="globe" class="globe-canvas"></canvas>
+                    </div>
                 </div>
                 <div class="tile tile-bio">
                     <span class="tile-label"><i class="fas fa-user" aria-hidden="true"></i> <span data-i18n="bio_label">Quién soy</span></span>
@@ -265,7 +258,9 @@
                     <a href="https://www.linkedin.com/in/juanignaciosouza" target="_blank" rel="noopener" class="contact-link"><i class="fab fa-linkedin" aria-hidden="true"></i> LinkedIn</a>
                     <a href="https://github.com/juanisouza" target="_blank" rel="noopener" class="contact-link"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a>
                 </div>
-                <form class="contact-form" novalidate>
+                <form class="contact-form" name="contacto" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+                    <input type="hidden" name="form-name" value="contacto">
+                    <p class="hp-field" aria-hidden="true"><label>No completes este campo <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
                     <label for="contact-input-name" data-i18n="f_name">Nombre</label>
                     <input id="contact-input-name" type="text" name="name" autocomplete="name" required>
                     <label for="contact-input-email" data-i18n="f_email">Email</label>
@@ -298,8 +293,8 @@
         </div>
     </dialog>
 
-    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
     <script src="i18n.js"></script>
     <script src="script.js"></script>
+    <script src="globe.js" defer></script>
 </body>
 </html>
