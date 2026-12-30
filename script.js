@@ -1,131 +1,108 @@
 // =====================
-// MATRIX RAIN EFFECT
+// Año del pie
 // =====================
-const canvas = document.getElementById("matrix-rain");
-const ctx = canvas.getContext("2d");
-
-function resizeCanvas() {
-  canvas.width = window.innerWidth;
-  canvas.height = window.innerHeight;
-}
-resizeCanvas();
-window.addEventListener("resize", resizeCanvas);
-
-const chars =
-  "アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ{}[]<>/\\|+=*&^%$#@!";
-const charArray = chars.split("");
-const fontSize = 14;
-let columns = Math.floor(canvas.width / fontSize);
-let drops = Array(columns).fill(1);
-
-function drawMatrix() {
-  ctx.fillStyle = "rgba(10, 10, 10, 0.06)";
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-  ctx.fillStyle = "#00ff41";
-  ctx.font = `${fontSize}px monospace`;
-
-  for (let i = 0; i < drops.length; i++) {
-    const text = charArray[Math.floor(Math.random() * charArray.length)];
-    ctx.fillText(text, i * fontSize, drops[i] * fontSize);
-
-    if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
-      drops[i] = 0;
-    }
-    drops[i]++;
-  }
-}
-
-setInterval(drawMatrix, 50);
-
-window.addEventListener("resize", () => {
-  columns = Math.floor(canvas.width / fontSize);
-  drops = Array(columns).fill(1);
-});
+document.getElementById("year").textContent = new Date().getFullYear();
 
 // =====================
-// NAVBAR SCROLL
+// Idioma
 // =====================
+applyTranslations();
+document.getElementById("lang-toggle").addEventListener("click", toggleLang);
+
+// =====================
+// Barra y menú del celular
+// =====================
+const navbar = document.querySelector(".navbar");
 window.addEventListener("scroll", () => {
-  const navbar = document.querySelector(".navbar");
-  if (window.scrollY > 80) {
-    navbar.classList.add("scrolled");
-  } else {
-    navbar.classList.remove("scrolled");
-  }
+  navbar.classList.toggle("scrolled", window.scrollY > 20);
 });
 
-// =====================
-// MOBILE MENU
-// =====================
 const menuToggle = document.querySelector(".menu-toggle");
-const navLinks = document.querySelector(".nav-links");
-
+const navLinks = document.getElementById("nav-links");
 menuToggle.addEventListener("click", () => {
-  navLinks.classList.toggle("active");
+  const open = navLinks.classList.toggle("open");
+  menuToggle.setAttribute("aria-expanded", String(open));
 });
-
-document.querySelectorAll(".nav-links a").forEach((link) => {
-  link.addEventListener("click", () => {
-    navLinks.classList.remove("active");
-  });
-});
-
-// =====================
-// SMOOTH SCROLL
-// =====================
-document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
-  anchor.addEventListener("click", function (e) {
-    e.preventDefault();
-    const target = document.querySelector(this.getAttribute("href"));
-    if (target) {
-      target.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-  });
-});
+navLinks.querySelectorAll("a").forEach((a) =>
+  a.addEventListener("click", () => {
+    navLinks.classList.remove("open");
+    menuToggle.setAttribute("aria-expanded", "false");
+  }),
+);
 
 // =====================
-// INTERSECTION OBSERVER
+// Ficha de proyecto
 // =====================
-const observerOptions = {
-  threshold: 0.1,
-  rootMargin: "0px 0px -80px 0px",
+const dialog = document.getElementById("project-dialog");
+const pdImg = document.getElementById("pd-img");
+const pdTitle = document.getElementById("pd-title");
+const pdKind = document.getElementById("pd-kind");
+const pdDesc = document.getElementById("pd-desc");
+const pdStack = document.getElementById("pd-stack");
+const pdLinks = document.getElementById("pd-links");
+let openProject = null;
+
+const LINK_ICONS = {
+  play: "fab fa-google-play",
+  app: "fab fa-apple",
+  site: "fas fa-arrow-up-right-from-square",
+  code: "fab fa-github",
 };
 
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach((entry) => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add("visible");
-    }
+function fillProject(id) {
+  const p = PROJECTS[id];
+  if (!p) return;
+  pdImg.src = p.img;
+  pdImg.alt = p.title;
+  dialog.classList.toggle("is-wide", Boolean(p.wide));
+  pdTitle.textContent = p.title;
+  pdKind.textContent = t(p.kind);
+  pdDesc.textContent = p.desc[currentLang] || p.desc.es;
+  pdStack.replaceChildren(
+    ...p.stack.map((s) => {
+      const span = document.createElement("span");
+      span.className = "pill";
+      span.textContent = s;
+      return span;
+    }),
+  );
+  pdLinks.replaceChildren(
+    ...p.links.map((l, i) => {
+      const a = document.createElement("a");
+      a.href = l.url;
+      a.target = "_blank";
+      a.rel = "noopener";
+      a.className = i === 0 ? "btn btn-primary" : "btn btn-outline";
+      const icon = document.createElement("i");
+      icon.className = LINK_ICONS[l.type];
+      icon.setAttribute("aria-hidden", "true");
+      a.append(icon, " ", t("link_" + l.type));
+      return a;
+    }),
+  );
+}
+
+document.querySelectorAll("[data-project]").forEach((card) => {
+  card.addEventListener("click", () => {
+    openProject = card.dataset.project;
+    fillProject(openProject);
+    dialog.showModal();
   });
-}, observerOptions);
-
-const animatedElements = document.querySelectorAll(
-  ".section-title, .about-content, .project-card, .timeline-item, .contact-container, .education-grid, .skills-terminal",
-);
-animatedElements.forEach((el) => observer.observe(el));
-
-// =====================
-// STAGGER ANIMATIONS
-// =====================
-document.querySelectorAll(".project-card").forEach((card, index) => {
-  card.style.transitionDelay = `${index * 0.1}s`;
 });
 
-document.querySelectorAll(".timeline-item").forEach((item, index) => {
-  item.style.transitionDelay = `${index * 0.15}s`;
+document.getElementById("pd-close").addEventListener("click", () => dialog.close());
+dialog.addEventListener("click", (e) => {
+  if (e.target === dialog) dialog.close();
+});
+dialog.addEventListener("close", () => {
+  openProject = null;
+});
+document.addEventListener("langchange", () => {
+  if (openProject) fillProject(openProject);
 });
 
 // =====================
-// i18n INIT
-// =====================
-// Apply saved language on load
-document.addEventListener("DOMContentLoaded", () => {
-  applyTranslations();
-});
-
-// =====================
-// EMAILJS CONFIG
+// Formulario de contacto (EmailJS)
 // =====================
 const EMAILJS_CONFIG = {
   publicKey: "mAORb-ruiap4k_ZD6",
@@ -133,50 +110,43 @@ const EMAILJS_CONFIG = {
   templateID: "template_9kykgzh",
 };
 
-emailjs.init(EMAILJS_CONFIG.publicKey);
+if (window.emailjs) emailjs.init(EMAILJS_CONFIG.publicKey);
 
 const contactForm = document.querySelector(".contact-form");
 const submitBtn = document.getElementById("submit-btn");
+const formStatus = document.getElementById("form-status");
+
+function setStatus(msg, ok) {
+  formStatus.textContent = msg;
+  formStatus.classList.toggle("ok", Boolean(ok));
+}
 
 contactForm.addEventListener("submit", (e) => {
   e.preventDefault();
+  const name = document.getElementById("contact-input-name").value.trim();
+  const email = document.getElementById("contact-input-email").value.trim();
+  const message = document.getElementById("contact-input-msg").value.trim();
 
-  const name = document.getElementById("contact-input-name").value;
-  const email = document.getElementById("contact-input-email").value;
-  const message = document.getElementById("contact-input-msg").value;
-
-  if (!name || !email || !message) {
-    alert(t("alert_empty"));
-    return;
-  }
-
-  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  if (!emailRegex.test(email)) {
-    alert(t("alert_email"));
-    return;
-  }
+  if (!name || !email || !message) return setStatus(t("alert_empty"));
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return setStatus(t("alert_email"));
 
   submitBtn.disabled = true;
-  submitBtn.innerHTML = `<i class="fas fa-spinner fa-spin"></i> ${t("contact_btn_sending")}`;
+  submitBtn.textContent = t("f_sending");
 
   emailjs
-    .send(EMAILJS_CONFIG.serviceID, EMAILJS_CONFIG.templateID, {
-      name,
-      email,
-      message,
-    })
+    .send(EMAILJS_CONFIG.serviceID, EMAILJS_CONFIG.templateID, { name, email, message })
     .then(
       () => {
-        alert(t("alert_success"));
+        setStatus(t("alert_success"), true);
         contactForm.reset();
-        submitBtn.disabled = false;
-        submitBtn.innerHTML = `<i class="fas fa-terminal"></i> ${t("contact_btn")}`;
       },
       (error) => {
         console.error("Error:", error);
-        alert(t("alert_error"));
-        submitBtn.disabled = false;
-        submitBtn.innerHTML = `<i class="fas fa-terminal"></i> ${t("contact_btn")}`;
+        setStatus(t("alert_error"));
       },
-    );
+    )
+    .finally(() => {
+      submitBtn.disabled = false;
+      submitBtn.textContent = t("f_send");
+    });
 });
