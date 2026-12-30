@@ -293,7 +293,8 @@ h2 { font-size: clamp(26px, 3.2vw, 34px); font-weight: 800; letter-spacing: -.03
   .featured-body, .pd-body { padding: 20px; }
   .hero-sub { font-size: 16px; }
   .hero-actions .btn { flex: 1 1 auto; justify-content: center; }
-  .stack-grid { grid-template-columns: repeat(3, 1fr); }
+  .stack-grid { grid-template-columns: repeat(4, 1fr); }
+  .stack-grid li { font-size: 12px; padding: 10px 4px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
