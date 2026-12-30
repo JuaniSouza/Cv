@@ -55,11 +55,11 @@ const TRANSLATIONS = {
 
     // Project: Impostor Argento
     p2_desc:
-      "Variante localizada para el mercado argentino con +600 palabras en 12 categorías culturales (Lunfardo, Comidas, Fútbol, Lugares, Músicos, etc.). Sistema de privacidad en 3 capas con identidad visual propia. Disponible en Play Store y App Store.",
+      "Variante localizada para el mercado argentino con +600 palabras en 12 categorías culturales (Lunfardo, Comidas, Fútbol, Lugares, Músicos, etc.). Sistema de privacidad en 3 capas y estilo visual propio “Figurita”, inspirado en los álbumes de figuritas. Disponible en Play Store y App Store.",
 
     // Project: TypeRush
     p3_desc:
-      "Juego móvil multiplataforma para mejorar velocidad y precisión de escritura. Sistema de combos de 10 niveles, dificultad adaptativa, +100 frases categorizadas, multiidioma (ES/EN/PT), audio dinámico y monetización con AdMob.",
+      "Juego móvil multiplataforma para mejorar velocidad y precisión de escritura. Modo Cuentos con 9 cuentos clásicos página por página, sistema de combos de 10 niveles, dificultad adaptativa, +100 frases categorizadas, multiidioma (ES/EN/PT), audio dinámico y monetización con AdMob.",
 
     // Project: LoL Challenge
     p4_desc:
@@ -67,11 +67,15 @@ const TRANSLATIONS = {
 
     // Project: Color Fusion
     p5_desc:
-      "Puzzle móvil con mecánicas de fusión de colores tipo Tetris en grid 4x4. Monetización freemium con RevenueCat, misiones diarias, power-ups estratégicos y cross-promotion con TypeRush.",
+      "Puzzle móvil con mecánicas de fusión de colores tipo Tetris en grid 4x4. La versión 1.1 trae un rediseño completo estilo caramelo, liga semanal y ruleta de la suerte. Monetización freemium con RevenueCat, misiones diarias, power-ups estratégicos y multiidioma (ES/EN/PT).",
 
     // Project: Find Me!
     p6_desc:
       "Juego mobile de deducción numérica inspirado en Mastermind. Múltiples modos: IA 4/5 dígitos, Desafío diario y Contrarreloj. Rankings globales en tiempo real, autenticación con Google Sign-In nativo y sistema de temas visuales con assets propios.",
+
+    // Project: PokeSlot
+    p8_desc:
+      "Fan game web no comercial: un roguelike donde una tragamonedas de 3x3 invoca Pokémon que pelean solos contra oleadas. Lógica del juego en TypeScript puro, separada del motor y cubierta con tests, azar con semilla para repetir partidas, login con Google, guardado en la nube y rankings globales.",
 
     // Project: Gestión de Puntos Geográficos
     p7_status: "● TERMINADO",
@@ -213,11 +217,11 @@ const TRANSLATIONS = {
 
     // Project: Impostor Argento
     p2_desc:
-      "Localized variant for the Argentine market with 600+ words across 12 cultural categories (Lunfardo slang, Food, Soccer, Places, Musicians, etc.). 3-layer privacy system with its own visual identity. Available on Play Store and App Store.",
+      "Localized variant for the Argentine market with 600+ words across 12 cultural categories (Lunfardo slang, Food, Soccer, Places, Musicians, etc.). 3-layer privacy system and its own “Figurita” visual style, inspired by sticker albums. Available on Play Store and App Store.",
 
     // Project: TypeRush
     p3_desc:
-      "Cross-platform mobile game to improve typing speed and accuracy. 10-level combo system, adaptive difficulty, 100+ categorized phrases, multilingual (ES/EN/PT), dynamic audio, and AdMob monetization.",
+      "Cross-platform mobile game to improve typing speed and accuracy. Story mode with 9 classic tales played page by page, 10-level combo system, adaptive difficulty, 100+ categorized phrases, multilingual (ES/EN/PT), dynamic audio, and AdMob monetization.",
 
     // Project: LoL Challenge
     p4_desc:
@@ -225,11 +229,15 @@ const TRANSLATIONS = {
 
     // Project: Color Fusion
     p5_desc:
-      "Mobile puzzle with Tetris-style color fusion mechanics on a 4x4 grid. Freemium monetization with RevenueCat, daily missions, strategic power-ups, and cross-promotion with TypeRush.",
+      "Mobile puzzle with Tetris-style color fusion mechanics on a 4x4 grid. Version 1.1 brings a full candy-style redesign, a weekly league, and a lucky wheel. Freemium monetization with RevenueCat, daily missions, strategic power-ups, and multilingual support (ES/EN/PT).",
 
     // Project: Find Me!
     p6_desc:
       "Numeric deduction mobile game inspired by Mastermind. Multiple modes: AI 4/5 digits, Daily Challenge, and Time Attack. Real-time global rankings, native Google Sign-In authentication, and a visual themes system with custom assets.",
+
+    // Project: PokeSlot
+    p8_desc:
+      "Non-commercial web fan game: a roguelike where a 3x3 slot machine summons Pokémon that auto-battle against waves. Game logic in pure TypeScript separated from the engine and covered by tests, seeded randomness to replay runs, Google sign-in with cloud saves, and global leaderboards.",
 
     // Project: Gestión de Puntos Geográficos
     p7_status: "● COMPLETED",
@@ -381,6 +389,7 @@ function applyTranslations() {
   setTxt("p6-desc", t("p6_desc"));
   setTxt("p7-status", t("p7_status"));
   setTxt("p7-desc", t("p7_desc"));
+  setTxt("p8-desc", t("p8_desc"));
 
   // --- Experience ---
   setTxt("section-exp", t("section_exp"));
