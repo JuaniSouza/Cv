@@ -102,16 +102,8 @@ document.addEventListener("langchange", () => {
 });
 
 // =====================
-// Formulario de contacto (EmailJS)
+// Formulario de contacto (Netlify Forms)
 // =====================
-const EMAILJS_CONFIG = {
-  publicKey: "mAORb-ruiap4k_ZD6",
-  serviceID: "service_8cln4ft",
-  templateID: "template_9kykgzh",
-};
-
-if (window.emailjs) emailjs.init(EMAILJS_CONFIG.publicKey);
-
 const contactForm = document.querySelector(".contact-form");
 const submitBtn = document.getElementById("submit-btn");
 const formStatus = document.getElementById("form-status");
@@ -132,19 +124,22 @@ contactForm.addEventListener("submit", (e) => {
 
   submitBtn.disabled = true;
   submitBtn.textContent = t("f_sending");
+  setStatus("");
 
-  emailjs
-    .send(EMAILJS_CONFIG.serviceID, EMAILJS_CONFIG.templateID, { name, email, message })
-    .then(
-      () => {
-        setStatus(t("alert_success"), true);
-        contactForm.reset();
-      },
-      (error) => {
-        console.error("Error:", error);
-        setStatus(t("alert_error"));
-      },
-    )
+  fetch("/", {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: new URLSearchParams(new FormData(contactForm)).toString(),
+  })
+    .then((res) => {
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      setStatus(t("alert_success"), true);
+      contactForm.reset();
+    })
+    .catch((error) => {
+      console.error("Error:", error);
+      setStatus(t("alert_error"));
+    })
     .finally(() => {
       submitBtn.disabled = false;
       submitBtn.textContent = t("f_send");
