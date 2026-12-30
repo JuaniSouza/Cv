@@ -162,7 +162,7 @@ h2 { font-size: clamp(26px, 3.2vw, 34px); font-weight: 800; letter-spacing: -.03
 .tile-globe { grid-row: span 2; align-items: center; overflow: hidden; }
 .tile-globe .tile-label { align-self: flex-start; color: var(--text); }
 .globe { width: 100%; max-width: 270px; margin: auto; }
-.globe-ring { transform-origin: 152px 178px; animation: ping 2.4s ease-out infinite; }
+.globe-ring { transform-origin: 153px 186px; animation: ping 2.4s ease-out infinite; }
 @keyframes ping { 0% { transform: scale(.6); opacity: 1; } 100% { transform: scale(1.8); opacity: 0; } }
 
 .tile-contact a { display: flex; align-items: center; gap: 10px; color: var(--text); font-weight: 500; word-break: break-all; }
@@ -171,7 +171,7 @@ h2 { font-size: clamp(26px, 3.2vw, 34px); font-weight: 800; letter-spacing: -.03
 
 .tile-stack { grid-column: span 2; }
 .stack-grid {
-  list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px;
+  list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(78px, 1fr)); gap: 8px;
   margin-top: 4px;
 }
 .stack-grid li {
@@ -181,6 +181,7 @@ h2 { font-size: clamp(26px, 3.2vw, 34px); font-weight: 800; letter-spacing: -.03
 }
 .stack-grid img { width: 34px; height: 34px; object-fit: contain; }
 .stack-grid img.invert { filter: invert(1); }
+.stack-grid img.boost { filter: brightness(1.7) saturate(1.2); }
 .stack-more { margin-top: 4px; font-size: 14px; }
 .tile-soft { grid-column: span 1; }
 .soft-pills { display: flex; flex-wrap: wrap; gap: 6px; }
